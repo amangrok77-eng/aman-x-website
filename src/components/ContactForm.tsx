@@ -168,8 +168,6 @@ export function ContactForm({ locale, product }: { locale: Locale; product?: str
 
   return (
     <div className="form-card">
-      {product ? <p className="notice">{fill(copy.contactPage.productNote, { product })}</p> : null}
-      {configured ? null : <p className="notice">{formCopy.notConfiguredNotice}</p>}
       <form ref={formRef} className="form" noValidate onSubmit={onSubmit} aria-busy={pending}>
         <p className="legend">{formCopy.requiredLegend}</p>
         {formError ? (

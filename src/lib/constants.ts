@@ -45,7 +45,7 @@ export type ProductCategory = (typeof CATEGORY_KEYS)[number];
 
 export const POINT_KEYS = ["visit", "range", "store"] as const;
 
-export const STEP_KEYS = ["send", "match", "visit"] as const;
+export const STEP_KEYS = ["send", "match", "visit", "follow"] as const;
 
 export function parseService(value: string | undefined): ServiceType {
   if (

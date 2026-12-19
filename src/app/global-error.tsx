@@ -5,14 +5,14 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
     <html lang="ar" dir="rtl">
       <body
         style={{
-          fontFamily: "Noto Sans Arabic, Tahoma, sans-serif",
-          background: "#FEFEF9",
-          color: "#2A3948",
+          fontFamily: "IBM Plex Sans Arabic, Noto Sans Arabic, Tahoma, sans-serif",
+          background: "#041416",
+          color: "#F7F9F8",
           margin: 0,
-          padding: "2rem",
+          padding: "3rem 2rem",
         }}
       >
-        <h1>صار خلل غير متوقع</h1>
+        <h1>حدث خطأ غير متوقع</h1>
         <p lang="en" dir="ltr">
           Something unexpected went wrong.
         </p>
@@ -23,13 +23,14 @@ export default function GlobalError({ reset }: { error: Error & { digest?: strin
             minHeight: 48,
             borderRadius: 999,
             border: 0,
-            background: "#0C6E76",
-            color: "white",
-            padding: "0.7rem 1.2rem",
+            background: "#C8A96A",
+            color: "#041416",
+            padding: "0.7rem 1.4rem",
             font: "inherit",
+            fontWeight: 700,
           }}
         >
-          حاول مرة ثانية
+          المحاولة مرة أخرى
         </button>
       </body>
     </html>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/PageIntro";
 import { RequestForm } from "@/components/RequestForm";
+import { Reveal } from "@/components/Motion";
 import { parseService } from "@/lib/constants";
 import { dictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
@@ -25,20 +26,29 @@ export default async function SupportPage({
 
   return (
     <main id="main" className="page" tabIndex={-1}>
-      <div className="wrap">
-        <PageIntro title={copy.meta.supportTitle} lede={copy.supportPage.lede} />
-        <div className="form-layout">
-          <RequestForm locale={locale} initialService={service} />
-          <aside className="aside-card">
-            <h2>{copy.supportPage.asideTitle}</h2>
-            <ol>
-              <li>{copy.supportPage.aside1}</li>
-              <li>{copy.supportPage.aside2}</li>
-              <li>{copy.supportPage.aside3}</li>
-            </ol>
-          </aside>
+      <PageIntro title={copy.meta.supportTitle} lede={copy.supportPage.lede} badge={copy.identityBadge} />
+      <section className="section-light">
+        <div className="wrap form-layout">
+          <Reveal className="form-col">
+            <RequestForm locale={locale} initialService={service} />
+          </Reveal>
+          <Reveal as="article" className="aside-stack" delay={0.12}>
+            <aside className="aside-card aside-card-dark">
+              <h2>{copy.supportPage.asideTitle}</h2>
+              <ol className="aside-steps">
+                {[copy.supportPage.aside1, copy.supportPage.aside2, copy.supportPage.aside3].map((text, index) => (
+                  <li key={text}>
+                    <span className="aside-step-num" aria-hidden="true">
+                      {index + 1}
+                    </span>
+                    <span>{text}</span>
+                  </li>
+                ))}
+              </ol>
+            </aside>
+          </Reveal>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

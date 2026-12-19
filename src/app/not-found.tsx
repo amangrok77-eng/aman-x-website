@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PageIntro } from "@/components/PageIntro";
 import { dictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 
@@ -7,15 +8,14 @@ export default async function NotFound() {
   const copy = dictionary[locale];
   return (
     <main id="main" className="page" tabIndex={-1}>
-      <div className="wrap error-page">
-        <h1>{copy.meta.notFoundTitle}</h1>
-        <p className="lede">{copy.notFoundBody}</p>
-        <div>
+      <PageIntro title={copy.meta.notFoundTitle} lede={copy.notFoundBody} badge={copy.identityBadge} />
+      <section className="section-light">
+        <div className="wrap error-page">
           <Link className="btn btn-primary" href="/">
             {copy.backHome}
           </Link>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { IBM_Plex_Sans_Arabic } from "next/font/google";
+import { Cairo, IBM_Plex_Sans_Arabic } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { dictionary } from "@/lib/i18n";
@@ -15,8 +15,15 @@ const sans = IBM_Plex_Sans_Arabic({
   variable: "--font-sans",
 });
 
+const display = Cairo({
+  subsets: ["arabic", "latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+  variable: "--font-display",
+});
+
 export const viewport: Viewport = {
-  themeColor: "#20AFB3",
+  themeColor: "#041416",
   colorScheme: "light",
   width: "device-width",
   initialScale: 1,
@@ -70,7 +77,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
   };
 
   return (
-    <html lang={locale} dir={dirFor(locale)} className={sans.variable}>
+    <html lang={locale} dir={dirFor(locale)} className={`${sans.variable} ${display.variable}`}>
       <body>
         <a className="skip" href="#main">
           {copy.skip}

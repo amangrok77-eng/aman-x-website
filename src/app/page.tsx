@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, Headset, MessageSquare, ShieldCheck, UserCheck, Building2 } from "lucide-react";
+import { CapabilitiesBand } from "@/components/CapabilitiesBand";
+import { HomeHero } from "@/components/HomeHero";
 import { Logo } from "@/components/Logo";
+import { Reveal, Stagger, StaggerItem } from "@/components/Motion";
+import { NajdiPattern } from "@/components/Patterns";
+import { ProcessSteps } from "@/components/ProcessSteps";
 import { ProductGrid } from "@/components/ProductGrid";
-import { SampleNotice } from "@/components/SampleNotice";
 import { Section } from "@/components/Section";
-import { Slogan } from "@/components/Slogan";
-import { OFFICIAL_SLOGAN, POINT_KEYS, SERVICE_KEYS, STEP_KEYS, serviceHref } from "@/lib/constants";
+import { ServiceExplorer } from "@/components/ServiceExplorer";
+import { POINT_KEYS } from "@/lib/constants";
 import { dictionary } from "@/lib/i18n";
 import { getLocale } from "@/lib/locale";
 import { loadProducts } from "@/lib/products";
+
+const POINT_ICONS = { visit: UserCheck, range: Building2, store: ShieldCheck } as const;
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
@@ -24,128 +31,134 @@ export default async function HomePage() {
   const copy = dictionary[locale];
   const products = await loadProducts();
   const preview = products.products.slice(0, 3);
-  const showMixed = products.source === "supabase" && products.products.some((product) => product.is_sample);
+  const Arrow = locale === "ar" ? ArrowLeft : ArrowRight;
 
   return (
     <main id="main" className="page" tabIndex={-1}>
-      <div className="wrap">
-        <section className="hero">
-          <div>
-            <p className="kicker">{copy.heroKicker}</p>
-            <h1>
-              <Slogan locale={locale} />
-            </h1>
-            {locale === "en" ? (
-              <p className="original-slogan" lang="ar" dir="rtl">
-                {OFFICIAL_SLOGAN}
-              </p>
-            ) : null}
-            <p className="lede">{copy.heroLede}</p>
-            <div className="actions">
-              <Link className="btn btn-primary" href="/support">
-                {copy.ctaSupport}
-              </Link>
-              <Link className="btn btn-ghost" href="/services">
-                {copy.ctaServices}
-              </Link>
-            </div>
-          </div>
-          <div className="hero-brand">
-            <div className="hero-mat">
-              <Logo size="hero" alt={copy.logoAlt} priority />
-            </div>
-          </div>
-        </section>
+      <HomeHero locale={locale} />
+      <CapabilitiesBand locale={locale} />
 
-        <ul className="points">
-          {POINT_KEYS.map((key) => (
-            <li className="point" key={key}>
-              <h2>{copy.points[key].title}</h2>
-              <p>{copy.points[key].body}</p>
-            </li>
-          ))}
-        </ul>
-
-        <Section id="services" title={copy.servicesHeading} intro={copy.servicesIntro}>
-          <div className="card-grid">
-            {SERVICE_KEYS.map((key, index) => (
-              <Link className="card" href={serviceHref(key)} key={key}>
-                <p className="card-index">{String(index + 1).padStart(2, "0")}</p>
-                <h3>{copy.serviceDetails[key].title}</h3>
-                <p>{copy.serviceDetails[key].summary}</p>
-                <span className="more">{key === "store" ? copy.openStore : copy.requestThis}</span>
-              </Link>
-            ))}
-          </div>
-        </Section>
-
-        <Section id="how" title={copy.howHeading} intro={copy.howIntro}>
-          <ul className="steps">
-            {STEP_KEYS.map((key) => (
-              <li className="step" key={key}>
-                <h3>{copy.steps[key].title}</h3>
-                <p>{copy.steps[key].body}</p>
-              </li>
-            ))}
-          </ul>
-        </Section>
-      </div>
-
-      <section className="band" aria-labelledby="support-band-title">
-        <div className="wrap band-inner">
-          <div>
-            <div className="rule" aria-hidden="true" />
-            <h2 id="support-band-title">{copy.supportBandTitle}</h2>
-            <p className="lede">{copy.supportBandBody}</p>
-          </div>
-          <div className="actions">
-            <Link className="btn btn-primary" href="/support?service=technical_support">
-              {copy.ctaSupport}
-            </Link>
-          </div>
+      <section className="section-light points-section" aria-labelledby="points-title">
+        <div className="wrap">
+          <Reveal className="section-head section-head-compact">
+            <p className="eyebrow-gold">{copy.identityBadge}</p>
+            <h2 id="points-title">{copy.pointsHeading}</h2>
+            <span className="gold-rule" aria-hidden="true" />
+          </Reveal>
+          <Stagger className="points">
+            {POINT_KEYS.map((key, index) => {
+              const Icon = POINT_ICONS[key];
+              return (
+                <StaggerItem className="point" key={key}>
+                  <div className="point-top">
+                    <span className="icon-tile">
+                      <Icon size={24} aria-hidden="true" />
+                    </span>
+                    <span className="point-index" aria-hidden="true">
+                      {String(index + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <h3>{copy.points[key].title}</h3>
+                  <p>{copy.points[key].body}</p>
+                </StaggerItem>
+              );
+            })}
+          </Stagger>
         </div>
       </section>
 
-      <div className="wrap">
-        <Section id="store-preview" title={copy.storeHeading} intro={copy.storeIntro}>
-          {products.source !== "supabase" ? <SampleNotice locale={locale} source={products.source} /> : null}
-          {showMixed ? <SampleNotice locale={locale} source="mixed" /> : null}
-          {preview.length > 0 ? (
-            <ProductGrid products={preview} locale={locale} />
-          ) : (
-            <div className="empty">
-              <h3>{copy.emptyStoreTitle}</h3>
-              <p>{copy.emptyStoreBody}</p>
-            </div>
-          )}
-          <div className="actions">
-            <Link className="btn btn-ghost" href="/store">
-              {copy.ctaStore}
-            </Link>
-          </div>
-        </Section>
+      <section className="section-dark services-section">
+        <NajdiPattern className="section-pattern" />
+        <div className="wrap">
+          <Section id="services" title={copy.servicesHeading} intro={copy.servicesIntro} eyebrow={copy.servicesEyebrow}>
+            <Reveal>
+              <ServiceExplorer locale={locale} />
+            </Reveal>
+          </Section>
+        </div>
+      </section>
 
-        <div className="split">
-          <article>
-            <h2>{copy.aboutTeaserTitle}</h2>
-            <p>{copy.aboutTeaserBody}</p>
-            <div className="actions">
-              <Link className="btn btn-ghost" href="/about">
-                {copy.aboutMore}
+      <section className="section-light how-section">
+        <div className="wrap">
+          <Section id="how" title={copy.howHeading} intro={copy.howIntro} eyebrow={copy.howEyebrow} align="center">
+            <ProcessSteps locale={locale} />
+          </Section>
+        </div>
+      </section>
+
+      <section className="band" aria-labelledby="support-band-title">
+        <NajdiPattern className="section-pattern" />
+        <div className="orb orb-b" aria-hidden="true" />
+        <div className="wrap band-inner">
+          <Reveal>
+            <p className="eyebrow-gold">{copy.supportBandEyebrow}</p>
+            <h2 id="support-band-title">{copy.supportBandTitle}</h2>
+            <p className="lede">{copy.supportBandBody}</p>
+          </Reveal>
+          <Reveal className="actions" delay={0.15}>
+            <Link className="btn btn-gold" href="/support?service=technical_support">
+              <Headset size={18} aria-hidden="true" />
+              <span>{copy.ctaSupport}</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-light store-section">
+        <div className="wrap">
+          <Section id="store-preview" title={copy.storeHeading} intro={copy.storeIntro} eyebrow={copy.storeEyebrow}>
+            {preview.length > 0 ? (
+              <ProductGrid products={preview} locale={locale} />
+            ) : (
+              <div className="empty">
+                <h3>{copy.emptyStoreTitle}</h3>
+                <p>{copy.emptyStoreBody}</p>
+              </div>
+            )}
+            <Reveal className="actions actions-center">
+              <Link className="btn btn-outline" href="/store">
+                <span>{copy.ctaStore}</span>
+                <Arrow size={18} aria-hidden="true" />
               </Link>
+            </Reveal>
+          </Section>
+        </div>
+      </section>
+
+      <section className="section-tint teasers-section">
+        <div className="wrap split">
+          <Reveal as="article" className="teaser teaser-about">
+            <div className="teaser-logo">
+              <Logo size="about" alt="" />
             </div>
-          </article>
-          <article>
+            <div>
+              <p className="eyebrow-gold">{copy.aboutTeaserEyebrow}</p>
+              <h2>{copy.aboutTeaserTitle}</h2>
+              <p>{copy.aboutTeaserBody}</p>
+              <div className="actions">
+                <Link className="btn btn-outline" href="/about">
+                  <span>{copy.aboutMore}</span>
+                  <Arrow size={18} aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
+          <Reveal as="article" className="teaser teaser-contact" delay={0.12}>
+            <span className="icon-tile icon-tile-gold">
+              <MessageSquare size={24} aria-hidden="true" />
+            </span>
+            <p className="eyebrow-gold">{copy.contactTeaserEyebrow}</p>
             <h2>{copy.contactTeaserTitle}</h2>
             <p>{copy.contactTeaserBody}</p>
             <div className="actions">
-              <Link className="btn btn-ghost" href="/contact">
-                {copy.contactMore}
+              <Link className="btn btn-primary" href="/contact">
+                <span>{copy.contactMore}</span>
+                <Arrow size={18} aria-hidden="true" />
               </Link>
             </div>
-          </article>
+          </Reveal>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

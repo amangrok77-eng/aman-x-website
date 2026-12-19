@@ -202,7 +202,6 @@ export function RequestForm({
 
   return (
     <div className="form-card">
-      {configured ? null : <p className="notice">{formCopy.notConfiguredNotice}</p>}
       <form ref={formRef} className="form" noValidate onSubmit={onSubmit} aria-busy={pending}>
         <p className="legend">{formCopy.requiredLegend}</p>
         {formError ? (

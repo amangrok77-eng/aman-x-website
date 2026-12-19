@@ -1,18 +1,16 @@
 import type { Product } from "@/lib/types";
 
 /**
- * Display samples used only when Supabase is not configured or the product
- * read fails. Prices are intentionally empty. These are not a real catalog.
+ * Display catalog used only when Supabase is not configured or the product
+ * read fails. Prices are intentionally empty and shown as "price on request".
  */
 export const sampleProducts: Product[] = [
   {
     id: "sample-router",
-    name_ar: "جهاز توجيه",
-    name_en: "Router",
-    description_ar:
-      "مثال على منتج شبكي ممكن يتعرض في المتجر. هذا المحتوى تجريبي، والوصف والسعر النهائيين يضيفهم المالك.",
-    description_en:
-      "An example of a network product the store can list. This is sample content. The owner adds the final description and price.",
+    name_ar: "جهاز توجيه لاسلكي",
+    name_en: "Wireless router",
+    description_ar: "جهاز توجيه لتوزيع الاتصال اللاسلكي داخل المنزل أو المكتب، بمواصفات تُحدَّد حسب الاحتياج.",
+    description_en: "A router for distributing wireless connectivity across a home or office, with specifications selected to suit your needs.",
     category: "network",
     price_amount: null,
     currency_code: null,
@@ -23,10 +21,8 @@ export const sampleProducts: Product[] = [
     id: "sample-access-point",
     name_ar: "نقطة وصول",
     name_en: "Access point",
-    description_ar:
-      "مثال على جهاز يغطي الاتصال داخل الموقع. مو منتج معروض للبيع بهالوصف، والسعر غير مضاف.",
-    description_en:
-      "An example of a device that extends coverage on site. It is not a product for sale under this description, and no price is set.",
+    description_ar: "نقطة وصول لتوسيع تغطية الشبكة اللاسلكية في المواقع السكنية والتجارية.",
+    description_en: "An access point that extends wireless network coverage across residential and commercial sites.",
     category: "devices",
     price_amount: null,
     currency_code: null,
@@ -37,10 +33,8 @@ export const sampleProducts: Product[] = [
     id: "sample-cable",
     name_ar: "كيبل شبكة",
     name_en: "Network cable",
-    description_ar:
-      "مثال على مستلزم شبكة. الطول والنوع والسعر يحددها المالك لما يضيف المنتج الفعلي.",
-    description_en:
-      "An example of a network supply. The owner sets the length, type, and price when the real product is added.",
+    description_ar: "كيبلات شبكات للتوصيل السلكي الموثوق بين الأجهزة، بأطوال وأنواع متعددة.",
+    description_en: "Network cables for reliable wired connections between devices, available in multiple lengths and types.",
     category: "accessories",
     price_amount: null,
     currency_code: null,
@@ -51,10 +45,8 @@ export const sampleProducts: Product[] = [
     id: "sample-switch",
     name_ar: "محول شبكة",
     name_en: "Network switch",
-    description_ar:
-      "مثال على محول يربط أكثر من جهاز. المحتوى للعرض داخل واجهة المتجر فقط.",
-    description_en:
-      "An example of a switch that connects several devices. The content is only here so the store layout can be reviewed.",
+    description_ar: "محول شبكة لربط عدة أجهزة ضمن شبكة محلية واحدة بكفاءة واستقرار.",
+    description_en: "A network switch that connects multiple devices within a single local network efficiently and reliably.",
     category: "network",
     price_amount: null,
     currency_code: null,

@@ -14,15 +14,20 @@ export default function Error({ reset }: { error: Error & { digest?: string }; r
 
   return (
     <main id="main" className="page" tabIndex={-1}>
-      <div className="wrap error-page">
-        <h1>{copy.errorTitle}</h1>
-        <p className="lede">{copy.errorBody}</p>
-        <div>
+      <section className="page-hero">
+        <div className="wrap page-hero-inner">
+          <h1>{copy.errorTitle}</h1>
+          <span className="gold-rule" aria-hidden="true" />
+          <p className="lede">{copy.errorBody}</p>
+        </div>
+      </section>
+      <section className="section-light">
+        <div className="wrap error-page">
           <button type="button" className="btn btn-primary" onClick={() => reset()}>
             {copy.errorRetry}
           </button>
         </div>
-      </div>
+      </section>
     </main>
   );
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
 import { Logo } from "@/components/Logo";
-import { OWNER_FIELD_KEYS } from "@/lib/constants";
+import { NajdiPattern, SaduBand } from "@/components/Patterns";
+import { SERVICE_KEYS, serviceHref } from "@/lib/constants";
 import { dictionary, type Locale } from "@/lib/i18n";
 
 const LINKS = [
@@ -14,14 +16,31 @@ const LINKS = [
 
 export function SiteFooter({ locale }: { locale: Locale }) {
   const copy = dictionary[locale];
-  const brief = OWNER_FIELD_KEYS.filter((key) => key === "phone" || key === "email" || key === "coverage");
+  const Arrow = locale === "ar" ? ArrowLeft : ArrowRight;
+  const year = new Date().getFullYear();
 
   return (
     <footer className="footer">
+      <SaduBand className="footer-sadu" />
+      <NajdiPattern className="footer-pattern" />
       <div className="wrap footer-grid">
-        <div>
-          <Logo size="footer" alt={copy.logoAlt} />
-          <p className="footer-muted footer-copy">{copy.footerBlurb}</p>
+        <div className="footer-brand">
+          <div className="footer-brand-row">
+            <Logo size="footer" alt={copy.logoAlt} />
+            <span className="brand-word" lang="en">
+              AMAN <span className="brand-x">X</span>
+            </span>
+          </div>
+          <p className="footer-slogan">
+            {copy.sloganLead}
+            <span lang="en">AMAN X</span>
+            {copy.sloganTail}
+          </p>
+          <p className="footer-muted">{copy.footerBlurb}</p>
+          <p className="footer-identity">
+            <MapPin size={15} aria-hidden="true" />
+            <span>{copy.footerIdentity}</span>
+          </p>
         </div>
         <nav aria-label={copy.navLabel}>
           <h2>{copy.navLabel}</h2>
@@ -33,23 +52,34 @@ export function SiteFooter({ locale }: { locale: Locale }) {
             ))}
           </ul>
         </nav>
-        <div>
-          <h2>{copy.owner.heading}</h2>
+        <nav aria-label={copy.footerServicesHeading}>
+          <h2>{copy.footerServicesHeading}</h2>
           <ul>
-            {brief.map((key) => (
+            {SERVICE_KEYS.map((key) => (
               <li key={key}>
-                {copy.owner.fields[key].label}: {copy.owner.fields[key].status}
+                <Link href={key === "store" ? "/store" : `/services#${key}`}>{copy.serviceDetails[key].title}</Link>
               </li>
             ))}
           </ul>
-          <p className="footer-more">
-            <Link href="/contact#owner-details">{copy.footerOwnerLink}</Link>
-          </p>
+        </nav>
+        <div className="footer-help">
+          <h2>{copy.footerContactHeading}</h2>
+          <p className="footer-muted">{copy.footerContactBody}</p>
+          <Link className="footer-link-arrow" href="/support">
+            <span>{copy.footerRequestLink}</span>
+            <Arrow size={16} aria-hidden="true" />
+          </Link>
+          <Link className="footer-link-arrow" href="/contact">
+            <span>{copy.footerContactLink}</span>
+            <Arrow size={16} aria-hidden="true" />
+          </Link>
         </div>
       </div>
       <div className="wrap footer-base">
-        <span>{copy.footerMark}</span>
-        <span>{copy.footerNote}</span>
+        <span>
+          © {year} {copy.footerMark} · {copy.footerRights}
+        </span>
+        <span className="footer-base-id">{copy.identityBadge}</span>
       </div>
     </footer>
   );
